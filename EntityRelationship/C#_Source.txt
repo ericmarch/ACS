@@ -1,0 +1,12 @@
+private void ComboBoxCategory_DropDownClosed(object sender, EventArgs e)
+{
+    PersonClass.DtPersonType.AcceptChanges();
+    MessageBox.Show("We are here!");
+    Boolean bww = (PersonClass.DtPersonType.GetChanges() == null);         //< Always True
+    if (PersonClass.DtPersonType.GetChanges(DataRowState.Modified) != null)
+    {
+        // The ComboBox selection has changed and the data source has been updated
+        // You can perform any additional actions here if needed
+        MessageBox.Show("Category updated successfully.");
+    }
+}

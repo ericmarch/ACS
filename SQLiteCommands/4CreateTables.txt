@@ -1,0 +1,29 @@
+4CreateTables.txt
+CREATE TABLES 1 AT A TIME - 
+   POPULATE A COUPLE OF RECORDS AFTER CREATED
+
+OPTIONAL========================================
+drop table AddressLocation
+.schema AddressLocation
+OPTIONAL========================================
+
+CREATE TABLE AddressLocation (ID INTEGER PRIMARY KEY AUTOINCREMENT, NumOnStreet TEXT, person_Lid INTEGER NOT NULL, FOREIGN KEY (person_Lid) REFERENCES Person (ID) ON DELETE CASCADE);
+INSERT INTO AddressLocation (NumOnStreet, person_Lid) VALUES('7', 1);
+INSERT INTO AddressLocation (NumOnStreet, person_Lid) VALUES('7', 2);;
+.headers on
+SELECT * FROM AddressLocation;
+
+CREATE TABLE AddressPostal (ID INTEGER PRIMARY KEY AUTOINCREMENT, NumOnStreet TEXT, person_Pid INTEGER NOT NULL, FOREIGN KEY (person_Pid) REFERENCES Person (ID) ON DELETE CASCADE);
+INSERT INTO AddressPostal (NumOnStreet, person_Pid) VALUES('PO Box 7', 1);
+
+CREATE TABLE Town(ID INTEGER PRIMARY KEY AUTOINCREMENT, Country TEXT DEFAULT 'Australia', TownName Text DEFAULT 'Strathalbyn', PostCode TEXT, addressLid INTEGER, addressPid INTEGER, FOREIGN KEY (addressLid) REFERENCES AddressLocation (ID),FOREIGN KEY (addressPid) REFERENCES AddressPostal (ID));
+
+INSERT INTO Town (PostCode, addressLid, addressPid) VALUES ('5255', 1,1);
+INSERT INTO Town (PostCode, addressLid, addressPid) VALUES ('5255', 2,2);
+SELECT * FROM Town;
+
+sqlite> .headers on
+sqlite> SELECT * FROM Person;
+ID|LastName|FirstName|Mobile|Email
+1|March|Eric|0418418995|eric.j.march@gmail.com
+2|March|Colleen|0438418899|colleen.f.march@gmail.com

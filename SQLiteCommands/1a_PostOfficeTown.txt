@@ -1,0 +1,13 @@
+id
+name
+urban_area
+state_code
+state
+postcode
+type
+latitude
+longitude
+elevation
+area_sq_km
+local_government_area
+time_zone

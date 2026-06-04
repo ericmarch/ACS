@@ -1,0 +1,200 @@
+AI_Answer from CHATGPT
+
+If you want, paste your PersonClass code and where you’re calling it—I can pinpoint the exact issue quickly.
+
+Here is an extract of ClASS  ....     internal class PersonClass
+    {
+        public static int FK_ID_PersonType { get; set; }
+        public static string LastName { get; set; }
+        public static string PreferredName { get; set; }
+        public static string FirstName { get; set; }
+        public static string Mobile { get; set; }
+        public static string Email { get; set; }
+        public static string State_code { get; set; }
+        public static string NumberOnStreet { get; set; }
+        public static int FK_ID_Street { get; set; }
+        public static string Flat_Floor { get; set; }
+        public static string Gender { get; set; }
+        public static int DOB_YYYYMMDD { get; set; }
+        public static int Created_YYYYMMDD { get; set; }
+        public static int Inactive_YYYYMMDD { get; set; }
+        public static string SelectPerson { get; set; }
+        public static string SelectPersonType { get; set; }
+        public static string OrderByClause { get; set; }
+        public static string WhereClause { get; set; }
+        public static string AndNeeded { get; set; }
+        public static DataTable DtPerson { get; set; }
+        public static DataTable DtPersonType { get; set; }
+
+        public static void InitPerson()
+        {
+            FK_ID_PersonType = 0;
+            LastName = string.Empty;
+            PreferredName = string.Empty;
+            FirstName = string.Empty;
+            Mobile = string.Empty;
+            Email = string.Empty;
+            State_code = string.Empty;
+            NumberOnStreet = string.Empty;
+            FK_ID_Street = 0;
+            Flat_Floor = string.Empty;
+            Gender = string.Empty;
+            DOB_YYYYMMDD = 0;
+            Created_YYYYMMDD = 0;
+            Inactive_YYYYMMDD = 0;
+            WhereClause = string.Empty;
+            OrderByClause = string.Empty;
+            AndNeeded = "No";
+
+
+            SelectPerson = "SELECT ID_Person, " +
+                "LastName, PreferredName, FirstName, " +
+                "Mobile, Email, Flat_Floor, " +
+                "NumberOnStreet, FK_ID_Street, " +
+                "Gender, DOB_YYYYMMDD, Created_YYYYMMDD, " +
+                "Inactive_YYYYMMDD, FK_ID_PersonClass, " +
+                "state_code, Created_YYYYMMDD " +
+                "FROM Person ";
+
+             SelectPersonType = "SELECT ID_PersonType, " +
+                "PersonTypeDescription " +
+                "FROM PersonType ";
+        
+
+        public static void FillPerson()
+        {
+            string SelectClause = PersonClass.SelectPerson;
+            SelectClause = SelectClause + "WHERE ID_Person = '" + MyVar.IDintPerson.ToString() + "' ";
+            //SelectClause += "WHERE ID_Person = " + MyVar.IDintPerson.ToString();
+            DtPerson = DB.MySelection(SelectClause);
+
+            FK_ID_PersonType = Convert.ToInt32(DtPerson.Rows[0]["FK_ID_PersonType"]);
+            LastName = DtPerson.Rows[0]["LastName"].ToString();
+            PreferredName = DtPerson.Rows[0]["PreferredName"].ToString();
+            FirstName = DtPerson.Rows[0]["FirstName"].ToString();
+            Mobile = DtPerson.Rows[0]["Mobile"].ToString();
+            Email = DtPerson.Rows[0]["Email"].ToString();
+            State_code = DtPerson.Rows[0]["state_code"].ToString();
+            NumberOnStreet = DtPerson.Rows[0]["NumberOnStreet"].ToString();
+            FK_ID_Street = Convert.ToInt32(DtPerson.Rows[0]["FK_ID_Street"]);
+            Flat_Floor = DtPerson.Rows[0]["Flat_Floor"].ToString();
+            Gender = DtPerson.Rows[0]["Gender"].ToString();
+            DOB_YYYYMMDD = Convert.ToInt32(DtPerson.Rows[0]["DOB_YYYYMMDD"]);
+            Created_YYYYMMDD = Convert.ToInt32(DtPerson.Rows[0]["Created_YYYYMMDD"]);
+            Inactive_YYYYMMDD = Convert.ToInt32(DtPerson.Rows[0]["Inactive_YYYYMMDD"]);
+
+        }  //  END FillPerson()
+
+    }  //  END InitPerson()
+
+}   //  END PersonClass
+
+
+internal class AddressClass
+{
+    public static string SelectStreetStr { get; set; }
+    public static string SelectStreetTypeStr { get; set; }
+    public static string SelectTownStr { get; set; }
+    public static DataTable DtStreet { get; set; }
+    public static DataTable DtStreetType { get; set; }
+    public static DataTable DtTown { get; set; }
+
+    public static void InitAddressClass()
+    {
+        SelectStreetStr = "SELECT ID_Street, " +
+                   "StreetName, " +
+                   "FK_ID_StreetType, " +
+                   "FK_ID_Town " +
+                   "FROM Street ";
+
+        SelectStreetTypeStr = "SELECT ID_StreetType, " +
+                           "StreetTypeDesc, " +
+                           "StreetTypeAbbrev " +
+                           "FROM StreetType ";
+
+        SelectTownStr = "SELECT id, " +
+                           "name, " +
+                           "state_code, " +
+                           "state, " +
+                           "postcode " +
+                           "FROM TownDetails ";
+    }
+}
+
+The problem jumps out straight away: InitPerson() is never being called before FillPerson().
+Because all your properties (including SelectPerson) are static auto-properties, they default to null until you explicitly assign them. The only place you assign SelectPerson is here:
+
+public static void InitPerson()
+{
+    ...
+    SelectPerson = "SELECT ID_Person, ... FROM Person ";
+}
+
+So if you do this:
+PersonClass.FillPerson();
+without first doing:
+PersonClass.InitPerson();
+then this line inside FillPerson():
+string SelectClause = PersonClass.SelectPerson;
+will always be null.
+
+✅ Fix (minimum change)
+
+Call InitPerson() before anything else:
+
+PersonClass.InitPerson();
+PersonClass.FillPerson();
+⚠️ Bigger issue (worth fixing now)
+
+You're using a static class as a data container, which is risky:
+
+All users/threads share the same data
+Values persist between calls unless reset
+Easy to forget initialization (exactly what happened here)
+👍 Better approach (simple improvement)
+
+If SelectPerson never changes, don’t initialize it in a method—just define it once:
+
+public static string SelectPerson { get; } =
+    "SELECT ID_Person, " +
+    "LastName, PreferredName, FirstName, " +
+    "Mobile, Email, Flat_Floor, " +
+    "NumberOnStreet, FK_ID_Street, " +
+    "Gender, DOB_YYYYMMDD, Created_YYYYMMDD, " +
+    "Inactive_YYYYMMDD, FK_ID_PersonClass, " +
+    "state_code, Created_YYYYMMDD " +
+    "FROM Person ";
+
+Then it can never be null, and you don’t depend on InitPerson().
+
+⚠️ One more bug (you’ll hit next)
+Your SQL has:
+Created_YYYYMMDD, 
+state_code, Created_YYYYMMDD
+👉 Created_YYYYMMDD is duplicated.
+Also:
+
+FK_ID_PersonClass
+But later you read:
+FK_ID_PersonType = Convert.ToInt32(DtPerson.Rows[0]["FK_ID_PersonType"]);
+
+👉 That column is not in your SELECT → this will throw.
+⚠️ SQL injection risk (important even for desktop apps)
+
+You’re building SQL like this:
+"WHERE ID_Person = '" + MyVar.IDintPerson.ToString() + "' "
+
+Better:
+"WHERE ID_Person = " + MyVar.IDintPerson
+(or ideally use parameters in your DB.MySelection method)
+Bottom line
+Your immediate issue:
+👉 SelectPerson is null because InitPerson() hasn’t run.
+
+Your best long-term fix:
+👉 Move constant SQL out of InitPerson() and define it inline so it can’t be null.
+If you want, I can show you a cleaner pattern (still simple, no EF) that keeps your current DataTable approach but avoids these static pitfalls.
+
+Great Thanks
+
+No worries 👍 — that one’s a classic got

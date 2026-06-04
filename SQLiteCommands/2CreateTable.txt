@@ -1,0 +1,28 @@
+4CreateTable.txt
+
+sqlite>.tables         (NB No :  = list of tables in DB)
+sqlite>PRAGMA table_info(Person);
+sqlite>DROP TABLE IF EXISTS Person;
+sqlite>ALTER TABLE TblName RENAME TO NewTblName;
+sqlite>ALTER TABLE Town RENAME ColName colName TO NewColName;
+
+CREATE TABLE Person(ID INTEGER PRIMARY KEY AUTOINCREMENT, LastName TEXT NOT NULL, FirstName TEXT, Mobile TEXT UNIQUE, Email TEXT, address_Pid INTEGER, address_Lid INTEGER);
+CREATE TABLE Location(ID INTEGER PRIMARY KEY AUTOINCREMENT, NumOnStreet TEXT, Street TEXT, town_id INTEGER NOT NULL);
+CREATE TABLE Postal(ID INTEGER PRIMARY KEY AUTOINCREMENT, NumOnStreet TEXT, Street TEXT, town_id INTEGER NOT NULL);
+CREATE TABLE Town(ID INTEGER PRIMARY KEY AUTOINCREMENT, theTown TEXT, theState TEXT, PostCode TEXT);
+
+INSERT INTO Person (LastName, FirstName, Mobile, Email, address_Pid, address_Lid) VALUES('March', 'Colleen', '0438418899', 'colleen.f.march@gmail.com', 1, 1);
+INSERT INTO Person (LastName, FirstName, Mobile, Email, address_Lid) VALUES('Owen', 'John', '0409670340', 'johnnyoring@gmail.com', 2);
+INSERT INTO Person (LastName, FirstName, Mobile, Email, address_Pid, address_Lid) VALUES('March', 'Eric', '0418418995', 'eric.j.march@gmail.com', 1, 1);
+
+INSERT INTO Location (NumOnStreet, Street, town_id) VALUES) VALUES('7', 'Logan Court', 89);
+INSERT INTO Location (NumOnStreet, Street, town_id) VALUES('9', 'Sunter Street', 89);
+
+INSERT INTO Postal (NumOnStreet, Street, town_id) VALUES('9', 'Sunter Street', 89);
+
+INSERT INTO Town (theTown, theState, PostCode) VALUES('Strathalbyn','SA', 1);
+
+.tables
+.headers on
+
+SELECT LastName, FirstName, Mobile, Email, NumOnStreet, Street, theTown, theState, PostCode FROM Person Join Location ON Person.address_Lid = Location.ID JOIN TOWN ON Town.ID = Location.town_id;

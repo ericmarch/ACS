@@ -1,0 +1,58 @@
+Address
+	ID_Address		INTEGER NOT NULL,
+	FK_ID_Person	INTEGER NOT NULL,
+	FK_ID_Town		INTEGER,
+	FK_ID_Street	INTEGER,
+	NumberOnStreet	TEXT,
+	Flat_Floor		TEXT,
+	PRIMARY KEY("FK_ID_Person","ID_Address"
+
+	
+Person 
+	ID_Person 		INTEGER
+	LastName		TEXT 
+	PreferredName 	TEXT
+	FirstName 		TEXT
+	Mobile 			TEXT
+	Email 			TEXT 
+	Gender 			TEXT 
+	DOB_YYYYMMDD 	INTEGER
+	Created_YYYYMMDD INTEGER
+	Inactived_YYYYMMDD INTEGER
+
+PersonTypeLink
+	PTL_ID_Person	INTEGER NOT NULL,
+	PTL_ID_PersonType	INTEGER NOT NULL,
+	PRIMARY KEY("PTL_ID_Person","PTL_ID_PersonType"
+
+
+PersonType
+ID_PersonType INTEGER
+PersonTypeDesc TEXT
+PT_Rank INTEGER
+
+TownDetails
+id 			INTEGER
+name 		TEXT
+urban_area 	TEXT
+state_code 	TEXT
+state 		TEXT
+postcode 	TEXT
+type 		TEXT
+latitude	TEXT
+longitude 	TEXT
+elevation 	INTEGER
+area_sq_km 	TEXT
+local_government_area TEXT
+time_zone 	TEXT
+
+
+Street
+ID_Street 		INTEGER
+StreetName 		TEXT 
+FK_ID_StreetType Integer
+
+
+StreetType
+ID_StreetType INTEGER 
+StreetTypeAbbrev TEXT 

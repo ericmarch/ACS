@@ -1,0 +1,126 @@
+Can you show me the Suggested source please?
+
+Absolutely — here’s a cleaner, still simple pattern that keeps your current DataTable + SQLite approach, but removes the fragile static state and “forgot to init” problems.
+
+✅ Key improvements
+No InitPerson() required
+SQL is never null (defined once)
+Uses instance objects instead of global static data
+Safer SQL (parameterised)
+Still very familiar to what you already have
+🧱 1. Person model (no static fields)
+internal class Person
+{
+    public int ID_Person { get; set; }
+    public int FK_ID_PersonType { get; set; }
+    public string LastName { get; set; }
+    public string PreferredName { get; set; }
+    public string FirstName { get; set; }
+    public string Mobile { get; set; }
+    public string Email { get; set; }
+    public string State_code { get; set; }
+    public string NumberOnStreet { get; set; }
+    public int FK_ID_Street { get; set; }
+    public string Flat_Floor { get; set; }
+    public string Gender { get; set; }
+    public int DOB_YYYYMMDD { get; set; }
+    public int Created_YYYYMMDD { get; set; }
+    public int Inactive_YYYYMMDD { get; set; }
+}
+🧠 2. SQL in one place (never null)
+internal static class PersonSql
+{
+    public const string SelectPerson =
+        @"SELECT ID_Person,
+                 FK_ID_PersonType,
+                 LastName, PreferredName, FirstName,
+                 Mobile, Email, Flat_Floor,
+                 NumberOnStreet, FK_ID_Street,
+                 Gender, DOB_YYYYMMDD, Created_YYYYMMDD,
+                 Inactive_YYYYMMDD,
+                 state_code
+          FROM Person ";
+}
+🗄️ 3. Data access (your DB logic, but safer)
+internal class PersonRepository
+{
+    public static Person GetPerson(int idPerson)
+    {
+        string sql = PersonSql.SelectPerson + "WHERE ID_Person = @id";
+
+        DataTable dt = DB.MySelection(sql, new SQLiteParameter("@id", idPerson));
+
+        if (dt.Rows.Count == 0)
+            return null;
+
+        DataRow row = dt.Rows[0];
+
+        return new Person
+        {
+            ID_Person = Convert.ToInt32(row["ID_Person"]),
+            FK_ID_PersonType = Convert.ToInt32(row["FK_ID_PersonType"]),
+            LastName = row["LastName"].ToString(),
+            PreferredName = row["PreferredName"].ToString(),
+            FirstName = row["FirstName"].ToString(),
+            Mobile = row["Mobile"].ToString(),
+            Email = row["Email"].ToString(),
+            State_code = row["state_code"].ToString(),
+            NumberOnStreet = row["NumberOnStreet"].ToString(),
+            FK_ID_Street = Convert.ToInt32(row["FK_ID_Street"]),
+            Flat_Floor = row["Flat_Floor"].ToString(),
+            Gender = row["Gender"].ToString(),
+            DOB_YYYYMMDD = Convert.ToInt32(row["DOB_YYYYMMDD"]),
+            Created_YYYYMMDD = Convert.ToInt32(row["Created_YYYYMMDD"]),
+            Inactive_YYYYMMDD = Convert.ToInt32(row["Inactive_YYYYMMDD"])
+        };
+    }
+}
+🔧 4. Slight tweak to your DB method
+
+Your DB.MySelection likely looks like this:
+
+public static DataTable MySelection(string sql)
+
+Update it to accept parameters:
+
+public static DataTable MySelection(string sql, params SQLiteParameter[] parameters)
+{
+    using (var conn = new SQLiteConnection(connectionString))
+    using (var cmd = new SQLiteCommand(sql, conn))
+    {
+        if (parameters != null)
+            cmd.Parameters.AddRange(parameters);
+
+        using (var da = new SQLiteDataAdapter(cmd))
+        {
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
+        }
+    }
+}
+🎯 5. Usage (very simple)
+var person = PersonRepository.GetPerson(MyVar.IDintPerson);
+
+if (person != null)
+{
+    txtLastName.Text = person.LastName;
+    txtFirstName.Text = person.FirstName;
+}
+🚀 Why this is better (in plain terms)
+❌ No more “why is this null?”
+❌ No global shared state getting overwritten
+❌ No need to remember InitPerson()
+✅ Easier to debug
+✅ Safer SQL
+✅ Scales if you expand later
+👍 If you want next step
+
+I can also show you how to:
+
+Push updates back to SQLite (update/insert)
+Track changes from a DataTable (since you mentioned that earlier)
+Or 
+keep your current structure but just stabilise it (minimal rewrite)
+
+Just say 👍

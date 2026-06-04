@@ -1,0 +1,17 @@
+Sqlite>CREATE TABLE IF NOT EXISTS Organisation(ID_Organisaton INTEGER PRIMARY KEY AUTOINCREMENT, OrgName TEXT NOT NULL, Phone TEXT, Email TEXT, Flat_Floor TEXT, NumberOnStreet TEXT, ID_Street, Created_YYYYMMDD);
+
+NB Insert is sensitive to format of the inverted commas
+eg DO NOT COPY FROM A WORD DOC
+
+sqlite> INSERT INTO Organisation (OrgName, Phone, Email, Flat_Floor, NumberOnStreet, ID_Street, Created_YYYYMMDD) VALUES('Hills & Coast', ' ', ' ', ' ' , '41', 4, '20260226');
+
+NB Use single quotes - Insert is sensitive to format of the inverted commas
+
+sqlite> .headers on
+sqlite> Select * FROM Organisation;
+
+ID_Organisaton,OrgName,Phone,Email,Flat_Floor,NumberOnStreet,ID_Street,Created_YYYYMMDD
+1,"Hills & Coast"," "," "," ",41,4,20260226
+
+Sqlite>.save Organisation
+Sqlite>.q

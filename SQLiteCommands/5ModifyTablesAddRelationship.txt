@@ -1,0 +1,67 @@
+5ModifyTablesAddRelationship.txt
+MODIFY EXISTING TABLES AND ADD RELATIONSHIPSTABLES
+
+
+To establish a relationship between Person and Address tables in SQLite, you can use a foreign key. Here's how you can modify the schema to add this relationship:
+
+1. Create Tables with Relationship
+
+If you're starting fresh, you can define the relationship during table creation:
+
+Copy the code
+CREATE TABLE Person (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE Address (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    person_id INTEGER NOT NULL,
+    address TEXT NOT NULL,
+    FOREIGN KEY (person_id) REFERENCES Person (id) ON DELETE CASCADE
+);
+
+person_id in the Address table acts as a foreign key referencing the id column in the Person table.
+ON DELETE CASCADE ensures that when a Person is deleted, their associated addresses are also removed.
+2. Modify Existing Tables
+
+If the tables already exist, SQLite doesn't support directly adding foreign keys. You'll need to:
+
+Rename the Existing Table:
+
+Copy the code
+ALTER TABLE Address RENAME TO Address_old;
+
+
+Create a New Table with the Relationship:
+
+Copy the code
+CREATE TABLE Address (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    person_id INTEGER NOT NULL,
+    address TEXT NOT NULL,
+    FOREIGN KEY (person_id) REFERENCES Person (id) ON DELETE CASCADE
+);
+
+
+Copy Data from the Old Table:
+
+Copy the code
+INSERT INTO Address (id, person_id, address)
+SELECT id, person_id, address FROM Address_old;
+
+
+Drop the Old Table:
+
+Copy the code
+DROP TABLE Address_old;
+
+3. Enable Foreign Key Support
+
+SQLite requires foreign key constraints to be explicitly enabled. Run this command before executing queries:
+
+Copy the code
+PRAGMA foreign_keys = ON;
+
+
+This setup ensures a proper one-to-many relationship between Person and Address, where each person can have multiple addresses. Let me know if you'd like further clarification! 😊

@@ -1,0 +1,21 @@
+1sqliteHelp.txt
+
+MAKE SURE 
+.save ASC01.BKUP  (Creates Backup DB)
+
+.save [tableName}  (Saves the table named)
+
+
+sqlite>.tables         (NB No ;  = list of tables in DB)
+
+.schema Person  (table name)
+
+PRAGMA table_info(Person);    (displays structure of table)
+
+DROP TABLE IF EXISTS Person;
+
+ALTER TABLE TblName RENAME TO NewTblName;
+
+ALTER TABLE Organisation RENAME COLUMN ID_Street TO FK_ID_Street;
+
+SELECT name FROM sqlite_master WHERE ((type='table') OR (type='view')) AND name NOT LIKE 'sqlite_%';

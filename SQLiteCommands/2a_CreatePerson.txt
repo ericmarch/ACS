@@ -1,0 +1,38 @@
+1CreateDB.txt
+CREATE A DATABASE (ACS.DB) ADD A TABLE (Person)dir
+
+
+Open Command Box
+E:
+Cd \Data\Develop\C_Sharp\ACS\Bin\debug
+
+--------------------------------------------OPTIONAL
+Sqlite3
+sqlite> DROP TABLE IF EXISTS Person;
+sqlite> PRAGMA table_info(Person);
+sqlite>
+OPTIONAL--------------------------------------------
+
+Sqlite3 ACS.DB <enter>   (creates new DataBase)
+Sqlite>CREATE TABLE IF NOT EXISTS Person(ID_Person INTEGER PRIMARY KEY AUTOINCREMENT, LastName TEXT NOT NULL, FirstName TEXT, PreferredName TEXT, Mobile TEXT, Email TEXT, Flat_Floor TEXT, NumberOnStreet TEXT, ID_Street, Gender TEXT, INTEGER, DOB_YYYYMMDD TEXT, Created_YYYYMMDD);<enter>
+
+NB Insert is sensitive to format of the inverted commas
+eg DO NOT COPY FROM A WORD DOC
+
+sqlite> INSERT INTO Person (LastName, FirstName, PreferredName, Mobile, Email, Flat_Floor, NumberOnStreet, ID_Street, Gender, DOB_YYYYMMDD, Created_YYYYMMDD) VALUES('March', 'Eric', 'Eric', '0418 418 995', 'eric.j.march@gmail.com', ' ' , '7', 1, 'M', '19470201', '20260226');
+sqlite> INSERT INTO Person (LastName, FirstName, PreferredName, Mobile, Email, Flat_Floor, NumberOnStreet, ID_Street, Gender, DOB_YYYYMMDD, Created_YYYYMMDD) VALUES('Allwood', 'Gayle', 'Gayle', '0408 418 995', 'bluewren58@hotmail.com',' ', ' ', 2, 'F', ' ', '20260226');
+sqlite> INSERT INTO Person (LastName, FirstName, PreferredName, Mobile, Email, Flat_Floor, NumberOnStreet, ID_Street, Gender, DOB_YYYYMMDD, Created_YYYYMMDD) VALUES('Owen', 'John', 'John', '0409 670 340', 'bluewren58@hotmail.com', ' ', '9', 3, 'M', '19460831', '20260226');
+
+NB Use single quotes - Insert is sensitive to format of the inverted commas
+
+sqlite> .headers on
+sqlite> Select * FROM Person;
+ID_Person,LastName,FirstName,PreferredName,Mobile,Email,Flat_Floor,NumberOnStreet,ID_Street,Gender,INTEGER,DOB_YYYYMMDD,Created_YYYYMMDD
+1,March,Eric,Eric,"0418 418 995",eric.j.march@gmail.com," ",7,1,M,,19470201,20260226
+2,Allwood,Gayle,Gayle,"0408 418 995",bluewren58@hotmail.com," "," ",2,F,," ",20260226
+3,Owen,John,John,"0409 670 340",bluewren58@hotmail.com," ",9,3,M,,19460831,20260226
+sqlite> update Person SET ID_Street = '12497'where ID_Person = 1;
+s
+
+Sqlite>.save Person	<enter>
+Sqlite>.q	<enter>

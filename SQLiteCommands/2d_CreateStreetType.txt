@@ -1,0 +1,54 @@
+Sqlite>CREATE TABLE IF NOT EXISTS StreetType(ID_StreetType INTEGER PRIMARY KEY AUTOINCREMENT, TypeName TEXT NOT NULL UNIQUE, Abbrev TEXT NOT NULL Unique);
+
+NB Insert is sensitive to format of the inverted commas
+eg DO NOT COPY FROM A WORD DOC
+
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Avenue', 'Ave');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Circuit', 'Cct');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Court', 'Ct');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Crescent', 'Cr');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Drive', 'Dr');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Grove', 'Gr');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Lane', 'Ln');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Parade', 'Pde');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Place', 'Pl');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Road', 'Rd');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Street', 'St');
+sqlite> INSERT INTO StreetType (TypeName, Abbrev) VALUES('Terrace', 'Tce');
+
+
+NB Insert is sensitive to format of the inverted commas
+
+sqlite> .headers on
+sqlite> SELECT * FROM StreetType;
+ID_StreetType|TypeName|Abbrev
+1|Avenue|Ave
+2|Circuit|Cct
+3|Court|Ct
+4|Crescent|Cr
+5|Drive|Dr
+6|Grove|Gr
+7|Lane|Ln
+8|Parade|Pde
+9|Place|Pl
+10|Road|Rd
+11|Street|St
+12|Terrace|Tce
+
+
+Sqlite>.save StreetType	<enter>
+Sqlite>.q	<enter>
+
+
+Avenue (Ave), 
+Circuit (Cct),
+Court (Ct), 
+Crescent (Cr), 
+Drive (Dr), 
+Grove (Gr),
+Lane (Ln), 
+Parade (Pde),
+Place (Pl),
+Road (Rd),
+Street (St), 
+Terrace (Tce)

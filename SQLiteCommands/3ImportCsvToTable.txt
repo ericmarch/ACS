@@ -1,0 +1,10 @@
+3ImportCsvToTable.txt
+
+How to import a csv file into a table in the DB 
+Open Command Window 
+E:
+cd \Data\Develop\C_Sharp\AMS\AusMenSheds
+.mode csv
+.import E:\Data\Develop\C_Sharp\AMS\AusMenSheds\Town.csv Town
+
+IF Town not in the DB it will be created

@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS Street(ID_Street INTEGER PRIMARY KEY AUTOINCREMENT, StreetName TEXT NOT NULL, FK_ID_StreetType Integer, FK_ID_TownPostOff INTEGER, FK_ID_TownNotListed Integer);
+
+NB Insert is sensitive to format of the inverted commas
+eg DO NOT COPY FROM A WORD DOC
+
+INSERT INTO Street(StreetName, FK_ID_StreetType, FK_ID_TownPostOff, FK_ID_TownNotListed) VALUES('Logan', 3, 12497, 0);
+
+INSERT INTO Street(StreetName, FK_ID_StreetType, FK_ID_TownPostOff, FK_ID_TownNotListed) VALUES('Treutler', 10, 5068, 0);
+
+INSERT INTO Street(StreetName, FK_ID_StreetType, FK_ID_TownPostOff, FK_ID_TownNotListed) VALUES('Sunter', 11, 12497, 0);
+
+INSERT INTO Street(StreetName, FK_ID_StreetType, FK_ID_TownPostOff, FK_ID_TownNotListed) VALUES('Commercial', 11, 12497, 0);
+
+
+.headers on
+sqlite> SELECT * FROM Street;
+ID|LastName|FirstName|Mobile|Email
+1|March|Eric|0418418995|eric.j.march@gmail.com
+2|March|Colleen|0438418899|colleen.f.march@gmail.com
+
+
+Sqlite>.save Street	<enter>
+Sqlite>.q	<enter>

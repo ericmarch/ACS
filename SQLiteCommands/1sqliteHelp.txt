@@ -1,0 +1,11 @@
+1sqliteHelp.txt
+
+MAKE SURE AMS.BAT changes to correct directory where the ???.DB is to bw created
+
+sqlite>.tables         (NB No :  = list of tables in DB)
+sqlite>PRAGMA table_info(Person);
+sqlite>DROP TABLE IF EXISTS Person;
+sqlite>ALTER TABLE TblName RENAME TO NewTblName;
+sqlite>ALTER TABLE Town RENAME ColName colName TO NewColName;
+
+CREATE TABLE Person(ID INTEGER PRIMARY KEY AUTOINCREMENT, LastName TEXT NOT NULL, FirstName TEXT, Mobile TEXT UNIQUE, Email TEXT, address_Pid INTEGER, address_Lid INTEGER);

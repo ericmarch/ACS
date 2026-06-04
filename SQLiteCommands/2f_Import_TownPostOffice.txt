@@ -1,0 +1,29 @@
+3ImportCsvToTable.txt
+
+How to import a csv file into a table in the DB 
+Open Command Window 
+E:
+cd \Data\Develop\C_Sharp\ACS\bin\debug
+COPY E:\Data\Eric\Suppliers\PostCodes\au-towns\csv\au-towns.csv .
+sqlite3 ACS.DB
+.mode csv
+.import au-towns.csv TownPostOffice
+
+IF Town not in the DB it will be created
+
+SELECT LastName, FirstName, Mobile, Email, NumOnStreet, Street, theTown, theState, PostCode FROM Person Join Location ON Person.address_Lid = Location.ID JOIN TOWN ON Town.ID = Location.town_id;
+
+
+id
+name
+urban_area
+state_code
+state
+postcode
+type
+latitude
+longitude
+elevation
+area_sq_km
+local_government_area
+time_zone

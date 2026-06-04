@@ -1,0 +1,36 @@
+SELECT t1.ID_Person, t1.FK_ID_PersonType, t1.LastName, t1.PreferredName, t1.FirstName, t1.Mobile, t1.Email, t1.Flat_Floor, t1.NumberOnStreet, t1.FK_ID_Street, t1.Gender, t1.DOB_YYYYMMDD, t1.Created_YYYYMMDD, t1.Inactived_YYYYMMDD 
+FROM Person AS t1
+LEFT JOIN PersonType as t2 ON t1.FK_ID_PersonType = t2.ID_PersonType " +
+WHERE ID_Person = 3
+
+
+SelectPeopleStr = "SELECT t1.ID_Person AS Num, " +
+                "t1.LastName, t1.PreferredName, " +
+                "t1.NumberOnStreet AS StNum, " +
+                "t3.StreetName, t4.StreetTypeDesc AS StrDesc, t5.name AS Town, " +
+                "t5.postcode AS PC, t1.Mobile, t1.Email, t1.PersonTypeDesc AS Category, " +
+                "t1.Gender, t1.DOB_YYYYMMDD AS DOB, t1.Created_YYYYMMDD AS Created " +
+                "FROM Person AS t1 " +
+                // "LEFT JOIN PersonType as t2 ON t1.FK_ID_PersonType = t2.ID_PersonType " +
+                "LEFT JOIN Street as t3 ON t1.FK_ID_Street = t3.ID_Street " +
+                "LEFT JOIN StreetType as t4 ON t4.ID_StreetType = t3.FK_ID_StreetType " +
+                "LEFT JOIN TownDetails AS t5 ON t3.FK_ID_Town = t5.ID ";
+				
+
+CREATE VIEW IF NOT EXISTS "People" AS 
+SELECT t1.ID_Person, t1.LastName. t1.PreferredName, t1.LastName, 
+t1.FirstName, t1.Mobile, t1.Email, 
+t1.NumberOnStreet, t1.Flat_Floor,
+t1.Gender 
+t1.DOB_YYYYMMDD, t1.Created_YYYYMMDD, t1.Inactived_YYYYMMDD, 
+FROM Person AS t1
+LEFT JOIN Address AS t2 ON t1.FK_ID_Address = Address AND t1.ID_Person = t2.ID_Person
+
+
+Left JOIN Address as t2 ON t1.FK_ID_Person = t1.ID_Person 
+Left JOIN Street as t3 ON t3.ID_Street = t2.FK_ID_Street 
+Left JOIN StreetType as t4 ON t4.ID_StreetType = t3.FK_ID_StreetType 
+Left Join Town AS t5 on t2.FK_ID_Town = t4.ID 
+Left Join PersonTypesLink AS t6 on t2.FK_ID_Person = t6.FK.ID_Person 
+Left Join PersonType as t7 on t6.ID_PersonType = t7.ID_PersoType
+

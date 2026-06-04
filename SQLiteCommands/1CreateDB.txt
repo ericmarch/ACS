@@ -1,0 +1,34 @@
+1CreateDB.txt
+CREATE A DATABASE (AMS.DB) ADD A TABLE (Person)dir
+
+
+Open Command Box
+E:
+Cd \Data\Develop\C_Sharp\AMS\AusMenSheds
+
+--------------------------------------------OPTIONAL
+Sqlite3
+sqlite> DROP TABLE IF EXISTS Person;
+sqlite> PRAGMA table_info(Person);
+sqlite>
+OPTIONAL--------------------------------------------
+
+Sqlite3 AMS.DB <enter>   (creates new DataBase)
+Sqlite>CREATE TABLE IF NOT EXISTS Person(ID INTEGER PRIMARY KEY AUTOINCREMENT, LastName TEXT NOT NULL, FirstName TEXT, Mobile  TEXT UNIQUE, Email TEXT);<enter>
+
+NB Insert is sensitive to format of the inverted commas
+eg DO NOT COPY FROM A WORD DOC
+
+sqlite> INSERT INTO Person (LastName, FirstName, Mobile, Email) VALUES('March', 'Eric', '0418418995', 'eric.j.march@gmail.com');
+sqlite> INSERT INTO Person (LastName, FirstName, Mobile, Email) VALUES('March', 'Colleen', '0438418899', 'colleen.f.march@gmail.com');
+NB Insert is sensitive to format of the inverted commas
+
+sqlite> .headers on
+sqlite> SELECT * FROM Person;
+ID|LastName|FirstName|Mobile|Email
+1|March|Eric|0418418995|eric.j.march@gmail.com
+2|March|Colleen|0438418899|colleen.f.march@gmail.com
+
+
+Sqlite>.save Person	<enter>
+Sqlite>.q	<enter>

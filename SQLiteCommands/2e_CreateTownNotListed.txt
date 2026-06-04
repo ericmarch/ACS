@@ -1,0 +1,16 @@
+Sqlite>CREATE TABLE IF NOT EXISTS TownNotListed(ID_TownNotListed INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL, StateCode TEXT NOT NULL UNIQUE, State TEXT NOT NULL UNIQUE, PostCode TEXT NOT NULL);
+
+NB Insert is sensitive to format of the inverted commas
+eg DO NOT COPY FROM A WORD DOC
+
+INSERT INTO TownNotListed (Name, StateCode, State, PostCode) VALUES('Pipers Crest', 'SA' , 'South Austratia', '5255');
+
+sqlite> .headers on
+sqlite> SELECT * FROM TownNotListed;
+ID|LastName|FirstName|Mobile|Email
+1|March|Eric|0418418995|eric.j.march@gmail.com
+2|March|Colleen|0438418899|colleen.f.march@gmail.com
+
+
+Sqlite>.save TownNotListed	<enter>
+Sqlite>.q	<enter>
